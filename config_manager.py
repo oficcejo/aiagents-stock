@@ -62,6 +62,24 @@ class ConfigManager:
                 "required": False,
                 "type": "text"
             },
+            "NODECODE_API_KEY": {
+                "value": "",
+                "description": "Nodecode API密钥（可选，OpenAI 兼容，sk-nc- 开头）",
+                "required": False,
+                "type": "password"
+            },
+            "NODECODE_BASE_URL": {
+                "value": "https://api.nodecode.ai/v1",
+                "description": "Nodecode API地址",
+                "required": False,
+                "type": "text"
+            },
+            "NODECODE_MODEL": {
+                "value": "nodecode-cyber-v1",
+                "description": "Nodecode 模型名称",
+                "required": False,
+                "type": "text"
+            },
             "TDX_ENABLED": {
                 "value": "false",
                 "description": "启用TDX本地行情数据源",
@@ -321,6 +339,7 @@ class ConfigManager:
         has_alt_engine = bool(
             config.get("ORCAROUTER_API_KEY")
             or config.get("NVIDIA_API_KEY")
+            or config.get("NODECODE_API_KEY")
         )
 
         # 检查必填项

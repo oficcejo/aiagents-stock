@@ -13,6 +13,12 @@ ORCAROUTER_API_KEY=
 ORCAROUTER_BASE_URL=https://api.orcarouter.ai/v1
 ORCAROUTER_MODEL=orcarouter/auto
 
+# Nodecode API配置（可选，设置了 NODECODE_API_KEY 后作为 AI 引擎使用）
+# Nodecode：https://nodecode.ai/docs/cyber | API：https://api.nodecode.ai/v1
+NODECODE_API_KEY=
+NODECODE_BASE_URL=https://api.nodecode.ai/v1
+NODECODE_MODEL=nodecode-cyber-v1
+
 # TypeSafe Jev 结构化决策引擎配置（可选，设置了 TYPESAFE_API_KEY 后启用；
 # 用于最终决策/新闻情绪/批量打分的结构化收口，失败自动降级 DeepSeek，不配置则功能关闭）
 # 获取地址：https://console.typesafe.ai/keys | 文档：https://docs.typesafe.ai/introduction

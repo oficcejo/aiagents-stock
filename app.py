@@ -843,7 +843,12 @@ def check_api_key():
     """检查API密钥是否配置"""
     try:
         import config
-        return bool(config.DEEPSEEK_API_KEY and config.DEEPSEEK_API_KEY.strip())
+        return bool(
+            (config.DEEPSEEK_API_KEY and config.DEEPSEEK_API_KEY.strip())
+            or (getattr(config, "ORCAROUTER_API_KEY", "") and config.ORCAROUTER_API_KEY.strip())
+            or (getattr(config, "NVIDIA_API_KEY", "") and config.NVIDIA_API_KEY.strip())
+            or (getattr(config, "NODECODE_API_KEY", "") and config.NODECODE_API_KEY.strip())
+        )
     except:
         return False
 
@@ -2426,6 +2431,57 @@ def display_config_manager():
         - `qwen/qwen3-235b-a22b-instruct-2507`
         - `deepseek-ai/deepseek-r1`
         - `nvidia/llama-3.1-nemotron-70b-instruct`
+        """)
+
+        st.markdown("---")
+        st.markdown("### Nodecode API配置（可选）")
+        st.markdown("[Nodecode](https://nodecode.ai/docs/cyber) 提供 OpenAI 兼容的零数据保留（ZDR）推理接口。设置 `NODECODE_API_KEY` 后（未设置 OrcaRouter / NVIDIA 时）将使用 Nodecode Cyber v1 作为 AI 引擎。")
+        st.markdown("Nodecode: https://api.nodecode.ai/v1")
+
+        nodecode_api_key_info = config_info["NODECODE_API_KEY"]
+        current_nodecode_api_key = st.session_state.temp_config.get("NODECODE_API_KEY", "")
+        new_nodecode_api_key = st.text_input(
+            f"🔑 {nodecode_api_key_info['description']}",
+            value=current_nodecode_api_key,
+            type="password",
+            help="从 https://nodecode.ai/account/keys 获取 API 密钥（sk-nc- 开头）",
+            key="input_nodecode_api_key"
+        )
+        st.session_state.temp_config["NODECODE_API_KEY"] = new_nodecode_api_key
+
+        if new_nodecode_api_key:
+            st.success("✅ Nodecode 已配置")
+
+        nodecode_base_url_info = config_info["NODECODE_BASE_URL"]
+        current_nodecode_base_url = st.session_state.temp_config.get(
+            "NODECODE_BASE_URL", "https://api.nodecode.ai/v1"
+        )
+        new_nodecode_base_url = st.text_input(
+            f"🌐 {nodecode_base_url_info['description']}",
+            value=current_nodecode_base_url,
+            help="一般无需修改，保持默认即可",
+            key="input_nodecode_base_url"
+        )
+        st.session_state.temp_config["NODECODE_BASE_URL"] = new_nodecode_base_url
+
+        nodecode_model_info = config_info["NODECODE_MODEL"]
+        current_nodecode_model = st.session_state.temp_config.get(
+            "NODECODE_MODEL", "nodecode-cyber-v1"
+        )
+        new_nodecode_model = st.text_input(
+            f"🤖 {nodecode_model_info['description']}",
+            value=current_nodecode_model,
+            help="Nodecode 默认模型，修改后保存生效",
+            key="input_nodecode_model"
+        )
+        st.session_state.temp_config["NODECODE_MODEL"] = new_nodecode_model
+
+        if new_nodecode_model:
+            st.success(f"✅ Nodecode 模型: **{new_nodecode_model}**")
+
+        st.markdown("""
+        **Nodecode 常用模型：**
+        - `nodecode-cyber-v1` - Nodecode Cyber v1（默认，1M 上下文）
         """)
 
     with tab2:

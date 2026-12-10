@@ -32,6 +32,8 @@ _preset_models = {
     "deepseek-ai/deepseek-r1": "DeepSeek-R1 (NVIDIA)",
     "mistralai/mistral-large-2-instruct": "Mistral Large 2 (NVIDIA)",
     "nvidia/llama-3.1-nemotron-70b-instruct": "Nemotron 70B (NVIDIA)",
+    # Nodecode（OpenAI 兼容，需配置 NODECODE_API_KEY）
+    "nodecode-cyber-v1": "Nodecode Cyber v1 (Nodecode)",
 }
 
 # 获取 .env 中配置的默认模型名称
