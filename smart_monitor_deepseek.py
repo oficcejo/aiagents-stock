@@ -15,16 +15,21 @@ class SmartMonitorDeepSeek:
 
     def __init__(self, api_key: str):
         """
-        初始化AI客户端（OrcaRouter 优先，否则 DeepSeek）
+        初始化AI客户端（OrcaRouter > Nodecode > DeepSeek）
 
         Args:
-            api_key: DeepSeek API密钥（未配置 OrcaRouter 时使用）
+            api_key: DeepSeek API密钥（未配置 OrcaRouter / Nodecode 时使用）
         """
         if config.ORCAROUTER_API_KEY:
             self.api_key = config.ORCAROUTER_API_KEY
             self.base_url = config.ORCAROUTER_BASE_URL
             self.default_model = config.ORCAROUTER_MODEL
             self.provider_name = "OrcaRouter"
+        elif getattr(config, "NODECODE_API_KEY", ""):
+            self.api_key = config.NODECODE_API_KEY
+            self.base_url = config.NODECODE_BASE_URL
+            self.default_model = config.NODECODE_MODEL
+            self.provider_name = "Nodecode"
         else:
             self.api_key = api_key
             self.base_url = config.DEEPSEEK_BASE_URL
@@ -174,7 +179,7 @@ class SmartMonitorDeepSeek:
         
         try:
             response = requests.post(
-                f"{self.base_url}/chat/completions",
+                f"{self.base_url.rstrip('/')}/chat/completions",
                 headers=self.headers,
                 json=payload,
                 timeout=60

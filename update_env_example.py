@@ -27,6 +27,14 @@ ORCAROUTER_BASE_URL=https://api.orcarouter.ai/v1
 ORCAROUTER_MODEL=orcarouter/auto
 
 
+# ========== Nodecode API配置（可选）==========
+# 设置了 NODECODE_API_KEY 后（未设 OrcaRouter / NVIDIA 时）使用 Nodecode Cyber v1 作为 AI 引擎
+# Nodecode：https://nodecode.ai/docs/cyber | API：https://api.nodecode.ai/v1
+NODECODE_API_KEY=
+NODECODE_BASE_URL=https://api.nodecode.ai/v1
+NODECODE_MODEL=nodecode-cyber-v1
+
+
 # ========== Tushare数据接口（可选）==========
 # Tushare Token（可选，用于获取更多金融数据）
 # 获取地址：https://tushare.pro/register

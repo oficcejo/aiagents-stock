@@ -154,6 +154,12 @@ DEFAULT_MODEL_NAME=deepseek-chat
 ORCAROUTER_API_KEY=
 ORCAROUTER_BASE_URL=https://api.orcarouter.ai/v1
 ORCAROUTER_MODEL=orcarouter/auto
+
+# ===== 可选：Nodecode Cyber v1（OpenAI 兼容，零数据保留）=====
+# 文档：https://nodecode.ai/docs/cyber | API Key：https://nodecode.ai/account/keys
+NODECODE_API_KEY=
+NODECODE_BASE_URL=https://api.nodecode.ai/v1
+NODECODE_MODEL=nodecode-cyber-v1
 ```
 
 ### 2. TypeSafe Jev 结构化决策（可选，不配置则功能关闭）
@@ -379,7 +385,7 @@ UI层 (Streamlit *_ui.py) → 引擎层 (*_engine.py / *_scheduler.py)
 
 ## 🛠️ 故障排除
 
-1. **API Key 错误**：检查 `.env` 中 `DEEPSEEK_API_KEY`（或 `ORCAROUTER_API_KEY`）是否存在、有效、余额充足
+1. **API Key 错误**：检查 `.env` 中 `DEEPSEEK_API_KEY`（或 `ORCAROUTER_API_KEY` / `NODECODE_API_KEY`）是否存在、有效、余额充足
 2. **股票数据获取失败**：检查网络与代码格式；数据源临时不可用时系统自动降级，稍后重试
 3. **财务数据获取失败**：新股可能无完整财报，系统自动跳过继续其余分析
 4. **依赖安装失败**：`pip install -r requirements.txt`；Python 需 3.8+；`ModuleNotFoundError: schedule` → `pip install schedule`
